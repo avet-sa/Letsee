@@ -4,6 +4,9 @@ FROM nginx:1.27-alpine
 
 RUN rm /etc/nginx/conf.d/default.conf
 
+# Prevent the alpine entrypoint script from adding IPv6 listen (causes connection issues on some networks)
+RUN chmod -x /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh || true
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY frontend/ /usr/share/nginx/html/
 

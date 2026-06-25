@@ -1,5 +1,10 @@
-# Production overrides. Includes the base stack — run with:
-#   docker compose -f docker-compose.prod.yml up -d --build
+# Production overrides. Includes the base stack — run with real HTTPS via Let's Encrypt.
+#
+# 1. Copy .env.prod.example → .env  (or .env.prod) and fill DOMAIN + ACME_EMAIL + other secrets.
+# 2. Point your domain (A record) at the VPS public IP. Open TCP 80 and 443.
+# 3. Run:
+#      docker compose --env-file .env -f docker-compose.prod.yml up -d --build
+#
 # Do not also pass docker-compose.yml (it is included below).
 
 include:
@@ -13,14 +18,24 @@ services:
       - "--providers.docker.exposedbydefault=false"
       - "--entrypoints.web.address=:80"
       - "--entrypoints.websecure.address=:443"
+      - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+      - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
       - "--providers.file.filename=/etc/traefik/config.yml"
       - "--ping=true"
+      - "--accesslog=true"
+      - "--api.insecure=true"
+      - "--log.level=DEBUG"
+      - "--api.dashboard=true"
+      - "--entrypoints.traefik.address=:8080"
     ports:
       - "80:80"
       - "443:443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./traefik-config.yml:/etc/traefik/config.yml:ro
+      - ./certs:/etc/traefik/certs:ro
+      - letsencrypt:/letsencrypt
     networks:
       - letsee_network
     restart: unless-stopped
@@ -44,20 +59,23 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.backend.rule=PathPrefix(`/api`)"
-      - "traefik.http.routers.backend.entrypoints=websecure"
-      - "traefik.http.routers.backend.tls=true"
+      - "traefik.http.routers.backend.entrypoints=web,websecure"
       - "traefik.http.routers.backend.priority=1"
       - "traefik.http.services.backend.loadbalancer.server.port=8000"
       - "traefik.http.services.backend.loadbalancer.responseForwarding.flushInterval=100ms"
       - "traefik.http.routers.backend.middlewares=security-headers@file,rate-limit@file"
+      - "traefik.docker.network=letsee_network"
 
   frontend:
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.frontend.rule=PathPrefix(`/`) && !PathPrefix(`/api`)"
-      - "traefik.http.routers.frontend.entrypoints=websecure"
-      - "traefik.http.routers.frontend.tls=true"
+      - "traefik.http.routers.frontend.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.frontend.entrypoints=web,websecure"
+      - "traefik.http.routers.frontend.priority=10"
+      - "traefik.http.routers.frontend.service=frontend"
+      - "traefik.http.routers.frontend.middlewares=security-headers@file,rate-limit@file"
       - "traefik.http.services.frontend.loadbalancer.server.port=80"
+      - "traefik.docker.network=letsee_network"
 
   minio:
     labels:
@@ -65,6 +83,7 @@ services:
       - "traefik.http.routers.minio.rule=Host(`s3.${DOMAIN}`)"
       - "traefik.http.routers.minio.entrypoints=websecure"
       - "traefik.http.routers.minio.tls=true"
+      - "traefik.http.routers.minio.tls.certresolver=letsencrypt"
       - "traefik.http.services.minio.loadbalancer.server.port=9000"
 
   loki:
@@ -136,8 +155,10 @@ services:
       - "traefik.http.routers.grafana.rule=PathPrefix(`/grafana`)"
       - "traefik.http.routers.grafana.entrypoints=websecure"
       - "traefik.http.routers.grafana.tls=true"
+      - "traefik.http.routers.grafana.tls.certresolver=letsencrypt"
       - "traefik.http.services.grafana.loadbalancer.server.port=3000"
 
 volumes:
   loki_data:
   grafana_data:
+  letsencrypt:

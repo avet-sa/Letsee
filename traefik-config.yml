@@ -2,11 +2,13 @@
 # Merged: TLS certificates + Security middlewares + Rate limiting + Entrypoints
 
 # ============================================================================
-# TLS Configuration
+# TLS stores (fallback self-signed cert while ACME provisions)
+# The real Let's Encrypt config is passed via Traefik command line flags in compose.
 # ============================================================================
 tls:
   stores:
     default:
+      # Fallback self-signed (used only if no ACME cert is available yet for a host)
       defaultCertificate:
         certFile: /etc/traefik/certs/cert.pem
         keyFile: /etc/traefik/certs/key.pem
@@ -29,8 +31,8 @@ http:
     security-headers:
       headers:
         frameDeny: true
-        sslRedirect: true
-        sslHost: "${DOMAIN}"
+        # sslRedirect removed to avoid conflicts with explicit redirect middleware / entrypoints
+        # We use the dedicated redirect-https middleware for the custom domain only.
         sslProxyHeaders:
           X-Forwarded-Proto: "https"
         contentTypeNosniff: true
