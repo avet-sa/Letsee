@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letsee</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cstyle%3E path %7B stroke: %23000000; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; %7D @media (prefers-color-scheme: dark) %7B path %7B stroke: %23e8e8e8; %7D %7D %3C/style%3E%3Cpath d='M10 6 V26 H22'/%3E%3C/svg%3E">
+<style>
+:root {
+  --primary-font: 'JetBrains Mono', monospace;
+  --bg-primary: #e8e8e8;
+  --bg-secondary: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+  --border-primary: #000000;
+  --border-secondary: #dddddd;
+  --empty-text: #cccccc;
+  --status-urgent: #ff4444;
+  --status-followup: #ff8800;
+  --status-blue: #2196f3;
+  --cat-complaint: #e74c3c;
+  --cat-request: #2196f3;
+  --cat-info: #657172;
+  --cat-billing: #f39c12;
+  --accent-red: #ff4444;
+  --accent-orange: #ff9800;
+  --accent-green: #4caf50;
+  --accent-blue: #2196f3;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2a2a2a;
+  --text-primary: #e8e8e8;
+  --text-secondary: #999999;
+  --text-tertiary: #666666;
+  --border-primary: #444444;
+  --border-secondary: #333333;
+  --empty-text: #444444;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--primary-font);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color 0.2s, color 0.2s;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.logo span { color: inherit; }
+
+.header-right { display: flex; align-items: center; gap: 12px; }
+
+.theme-toggle {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 8px 12px;
+  font-family: var(--primary-font);
+  font-size: 16px;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+.theme-toggle:hover { opacity: 0.7; }
+
+/* Theme Icon CSS Toggling */
+#themeIcon .icon-sun,
+#themeIcon .icon-moon {
+  fill: none; /* Enforces no fill for both icons */
+}
+
+/* Light mode rules: show moon, hide sun */
+[data-theme='light'] #themeIcon .icon-sun { display: none; }
+[data-theme='light'] #themeIcon .icon-moon { display: block; }
+
+/* Dark mode rules: show sun, hide moon */
+[data-theme='dark'] #themeIcon .icon-sun { display: block; }
+[data-theme='dark'] #themeIcon .icon-moon { display: none; }
+
+.btn-primary {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 8px 16px;
+  font-family: var(--primary-font);
+  font-weight: 600;
+  font-size: 13px;
+  transition: opacity 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { opacity: 0.7; }
+
+.btn-cta {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  cursor: pointer;
+  padding: 8px 16px;
+  font-family: var(--primary-font);
+  font-weight: 700;
+  font-size: 13px;
+  transition: opacity 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-cta:hover { opacity: 0.8; }
+
+/* ── HERO ── */
+.hero {
+  padding: 80px 30px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-label::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--border-primary);
+}
+
+.hero h1 {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero h1 .accent { color: inherit; }
+
+.hero-sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 440px;
+}
+
+.hero-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.hero-note {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 16px;
+}
+
+/* ── HERO MOCK UI ── */
+
+.hero-visual {
+  position: relative;
+}
+
+.mock-ui {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 0;
+  overflow: hidden;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mock-header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+  padding: 0 16px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mock-date {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.mock-badges { display: flex; gap: 6px; }
+
+.mock-badge {
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--border-primary);
+}
+
+.mock-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+.mock-note {
+  background: var(--bg-primary);
+  border-left: 4px solid var(--border-secondary);
+  padding: 10px 12px;
+  border-radius: 0;
+  opacity: 0;
+  animation: slideNote 0.4s ease forwards;
+}
+
+.mock-note:nth-child(1) { animation-delay: 0.6s; border-left-color: var(--accent-red); background: rgba(255,68,68,0.08); }
+.mock-note:nth-child(2) { animation-delay: 0.9s; border-left-color: var(--accent-orange); background: rgba(255,152,0,0.08); }
+.mock-note:nth-child(3) { animation-delay: 1.2s; border-left-color: var(--accent-green); background: rgba(76,175,80,0.08); }
+.mock-note:nth-child(4) { animation-delay: 1.5s; border-left-color: var(--border-secondary); }
+
+@keyframes slideNote {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.mock-note-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.mock-cat {
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: white;
+}
+
+.cat-complaint { background: #e74c3c; }
+.cat-request   { background: #2196f3; }
+.cat-info      { background: #657172; }
+.cat-billing   { background: #f39c12; }
+
+.mock-room {
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--text-primary);
+  padding: 2px 5px;
+  color: var(--text-primary);
+}
+
+.mock-guest {
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--accent-blue);
+  padding: 2px 5px;
+  color: var(--accent-blue);
+}
+
+.mock-warn {
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  color: white;
+}
+.warn-promise { background: #ff4444; }
+.warn-followup { background: #ff8800; }
+
+.mock-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.mock-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+/* ── SECTION COMMON ── */
+section { padding: 70px 30px; }
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--border-primary);
+  display: inline-block;
+}
+
+.section-inner { max-width: 1200px; margin: 0 auto; }
+
+/* ── PROBLEMS ── */
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border-primary);
+  border: 1px solid var(--border-primary);
+  margin-top: 40px;
+}
+
+.problem-card {
+  background: var(--bg-secondary);
+  padding: 30px 24px;
+}
+
+.problem-icon {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--text-tertiary);
+}
+
+.problem-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.problem-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── FEATURES ── */
+.features { background: var(--bg-secondary); border-top: 1px solid var(--border-primary); border-bottom: 1px solid var(--border-primary); }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 40px;
+  border: 1px solid var(--border-primary);
+}
+
+.feature-card {
+  padding: 30px 24px;
+  border-right: 1px solid var(--border-primary);
+  border-bottom: 1px solid var(--border-primary);
+  transition: background 0.2s;
+}
+
+.feature-card:hover { background: var(--bg-primary); }
+.feature-card:nth-child(3n) { border-right: none; }
+.feature-card:nth-child(n+4) { border-bottom: none; }
+
+.feature-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.feature-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.feature-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ── PRICING ── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border-primary);
+  border: 1px solid var(--border-primary);
+  margin-top: 40px;
+}
+
+.pricing-card {
+  background: var(--bg-secondary);
+  padding: 36px 28px;
+  position: relative;
+}
+
+.pricing-card.highlighted {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.pricing-card.highlighted .price-sub,
+.pricing-card.highlighted .pricing-desc,
+.pricing-card.highlighted .pricing-feature {
+  color: var(--bg-secondary);
+  opacity: 0.7;
+}
+
+.pricing-card.highlighted .check { color: var(--bg-primary); }
+
+.pricing-tier {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.price {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.price sup {
+  font-size: 18px;
+  vertical-align: super;
+  font-weight: 700;
+}
+
+.price-sub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-bottom: 20px;
+}
+
+.pricing-divider {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.15;
+  margin: 20px 0;
+}
+
+.pricing-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.pricing-features { list-style: none; margin-bottom: 28px; }
+
+.pricing-feature {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.check { color: var(--text-primary); font-weight: 700; }
+
+.best-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--text-primary);
+  color: var(--bg-secondary);
+  padding: 3px 8px;
+}
+
+/* ── HOW IT WORKS ── */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border-primary);
+  margin-top: 40px;
+}
+
+.step {
+  padding: 30px 24px;
+  border-right: 1px solid var(--border-primary);
+  position: relative;
+}
+
+.step:last-child { border-right: none; }
+
+.step-num {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--empty-text);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.step-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.step-arrow {
+  position: absolute;
+  top: 30px;
+  right: -10px;
+  font-size: 16px;
+  color: var(--text-tertiary);
+  z-index: 1;
+  background: var(--bg-secondary);
+  padding: 2px 0;
+}
+
+/* ── TECH ── */
+.tech { background: var(--bg-secondary); border-top: 1px solid var(--border-primary); border-bottom: 1px solid var(--border-primary); }
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border: 1px solid var(--border-primary);
+  margin-top: 40px;
+  width: 100%;
+}
+
+.tech-item {
+  padding: 28px 20px;
+  border-right: 1px solid var(--border-primary);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.tech-item:last-child { border-right: none; }
+
+.tech-item svg {
+  flex-shrink: 0;
+  opacity: 0.5;
+  width: 18px;
+  height: 18px;
+}
+
+/* ── CTA ── */
+.cta-section {
+  padding: 80px 30px;
+  text-align: center;
+  border-top: 1px solid var(--border-primary);
+}
+
+.cta-section h2 {
+  font-size: 40px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.cta-section p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 36px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+.cta-actions { display: flex; gap: 12px; justify-content: center; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-primary);
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.footer-logo {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.footer-logo span { color: inherit; }
+
+/* ── SECTION TITLES ── */
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: 36px; }
+  .problems-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-card:nth-child(2n) { border-right: none; }
+  .pricing-grid { grid-template-columns: 1fr; gap: 1px; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .step:nth-child(2) { border-right: none; }
+  .step:nth-child(3) { border-right: 1px solid var(--border-primary); border-top: 1px solid var(--border-primary); }
+  .step:nth-child(4) { border-right: none; border-top: 1px solid var(--border-primary); }
+  .step-arrow { display: none; }
+  .tech-grid { grid-template-columns: repeat(3, 1fr); }
+  .tech-item:nth-child(3) { border-right: none; }
+  .tech-item:nth-child(4),
+  .tech-item:nth-child(5),
+  .tech-item:nth-child(6) { border-top: 1px solid var(--border-primary); }
+  .tech-item:nth-child(6) { border-right: none; }
+}
+
+@media (max-width: 600px) {
+  .header { padding: 0 16px; }
+  .header-right .btn-primary { display: none; }
+  section { padding: 50px 16px; }
+  .hero { padding: 50px 16px 40px; }
+  .hero h1 { font-size: 28px; }
+  .problems-grid { grid-template-columns: 1fr; }
+  .features-grid { grid-template-columns: 1fr; }
+  .feature-card { border-right: none; }
+  .steps { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1px solid var(--border-primary); }
+  .step:last-child { border-bottom: none; }
+  .cta-section h2 { font-size: 26px; }
+  .cta-actions { flex-direction: column; align-items: center; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+  .tech-grid { grid-template-columns: repeat(2, 1fr); }
+  .tech-item:nth-child(3) { border-right: 1px solid var(--border-primary); }
+  .tech-item:nth-child(2),
+  .tech-item:nth-child(4),
+  .tech-item:nth-child(6) { border-right: none; }
+  .tech-item:nth-child(3),
+  .tech-item:nth-child(4),
+  .tech-item:nth-child(5),
+  .tech-item:nth-child(6) { border-top: 1px solid var(--border-primary); }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <a href="#" class="logo">LETSEE</a>
+  <div class="header-right">
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+        <path class="icon-moon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        <path class="icon-sun" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z"/>
+
+      </svg>
+    </button>
+    <a href="#pricing" class="btn-primary">Pricing</a>
+    <a href="#contact" class="btn-cta">Get Started</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section style="padding: 0;">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-label">Digital Front Office</div>
+      <h1>No more <span class="accent">lost</span> hand&shy;overs.</h1>
+      <p class="hero-sub">Letsee centralizes shift notes, staff schedules, and guest follow-ups in one place. Built by front office staff, for front office staff.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-cta">Request a Demo</a>
+        <a href="#features" class="btn-primary">See Features</a>
+        
+      </div>
+      <p class="hero-note">// 30-day free trial · No credit card required · We handle setup</p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mock-ui">
+        <div class="mock-header">
+          <div class="mock-date">JUN 04</div>
+          <div class="mock-badges">
+            <span class="mock-badge">Staff</span>
+            <span class="mock-badge">Schedule</span>
+            <span class="mock-badge">Sign Out</span>
+          </div>
+        </div>
+        <div class="mock-body">
+
+          <div class="mock-note">
+            <div class="mock-note-header">
+              <span class="mock-cat cat-complaint">Complaint</span>
+              <span class="mock-room">304</span>
+              <span class="mock-guest">M. Chen</span>
+              <span class="mock-warn warn-promise">PROMISED</span>
+            </div>
+            <div class="mock-text">Guest reported noise from room above. Promised upgrade at checkout if issue persists.</div>
+            <div class="mock-footer-row">
+              <span>A. Sargsyan · 08:12</span>
+              <span style="color: var(--accent-orange); font-weight:700; font-size:10px;">DUE 14:00</span>
+            </div>
+          </div>
+
+          <div class="mock-note">
+            <div class="mock-note-header">
+              <span class="mock-cat cat-request">Request</span>
+              <span class="mock-room">118</span>
+              <span class="mock-warn warn-followup">FOLLOW-UP</span>
+            </div>
+            <div class="mock-text">Extra towels and late checkout requested for tomorrow. Awaiting housekeeping confirmation.</div>
+            <div class="mock-footer-row">
+              <span>N. Petrosyan · 09:44</span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="mock-note mock-completed">
+            <div class="mock-note-header">
+              <span class="mock-cat cat-info">Info</span>
+              <span style="font-size:10px; font-weight:700; color: var(--accent-green);">✓ COMPLETED</span>
+            </div>
+            <div class="mock-text">VIP group in 201–205 checked in. All amenities confirmed. Transfer arranged.</div>
+            <div class="mock-footer-row">
+              <span>K. Hovhannisyan · 11:02</span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="mock-note">
+            <div class="mock-note-header">
+              <span class="mock-cat cat-billing">Billing</span>
+              <span class="mock-room">412</span>
+            </div>
+            <div class="mock-text">Invoice discrepancy flagged. Accounting team notified. Check before checkout tomorrow.</div>
+            <div class="mock-footer-row">
+              <span>A. Sargsyan · 13:30</span>
+              <span></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section style="background: var(--bg-secondary); border-top: 1px solid var(--border-primary);">
+  <div class="section-inner">
+    <div class="section-label reveal">The Problem</div>
+    <div class="section-title reveal">Four things killing<br>your front office.</div>
+    <div class="problems-grid reveal">
+      <div class="problem-card">
+        <span class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </span>
+        <div class="problem-title">[!] Handover Loss</div>
+        <div class="problem-desc">Critical notes written in notebooks, sticky notes, and WhatsApp groups vanish between shifts.</div>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </span>
+        <div class="problem-title">[!] Missed Follow-ups</div>
+        <div class="problem-desc">Promises made to guests are not tracked — the next shift has no way to know or act.</div>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </span>
+        <div class="problem-title">[!] Schedule Confusion</div>
+        <div class="problem-desc">Planning A/M/B/C shifts manually leads to conflicts, double-assignments, and missing coverage.</div>
+      </div>
+      <div class="problem-card">
+        <span class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <div class="problem-title">[!] File Scattering</div>
+        <div class="problem-desc">Documents and scans sent over chat apps — lost, inaccessible, not linked to the right note.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-label reveal">Solution</div>
+    <div class="section-title reveal">Everything your front<br>office actually needs.</div>
+    <div class="features-grid reveal">
+
+      <div class="feature-card">
+        <div class="feature-num">[01]</div>
+        <div class="feature-title">Shift Handover Notes</div>
+        <div class="feature-desc">Create, categorize, and complete handover entries. Mark urgent items, log guest promises, and set due times — all visible to the next shift the moment they log in.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">[02]</div>
+        <div class="feature-title">Promise Tracking</div>
+        <div class="feature-desc">Flag items as Promised or Follow-up. Color-coded warnings ensure nothing slips through between morning and evening shifts.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">[03]</div>
+        <div class="feature-title">Staff Scheduling</div>
+        <div class="feature-desc">Plan A/M/B/C shifts with built-in validation. The system prevents conflicts automatically and only shows active staff for assignment.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">[04]</div>
+        <div class="feature-title">File Attachments</div>
+        <div class="feature-desc">Upload scans, invoices, and images directly to handover notes. Secure S3 storage keeps everything linked, findable, and backed up.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">[05]</div>
+        <div class="feature-title">Audit Trail</div>
+        <div class="feature-desc">Every action is recorded. Soft-delete means nothing is permanently lost. Know exactly who wrote what, when, and what was changed.</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">[06]</div>
+        <div class="feature-title">Role-Based Access</div>
+        <div class="feature-desc">Staff see what they need. Admins control everything. Clear separation between operational and administrative functions.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-inner">
+    <div class="section-label reveal">Process</div>
+    <div class="section-title reveal">Up and running in a day.</div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">We Deploy</div>
+        <div class="step-desc">We set up Letsee on a dedicated server for your property. You don't touch a single config file.</div>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Add Your Staff</div>
+        <div class="step-desc">Create accounts for your team. Assign colors, roles, and shift access in minutes from the admin panel.</div>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Start Using It</div>
+        <div class="step-desc">Your team opens a browser. No installs. The interface is self-explanatory — front office logic, not software logic.</div>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">We Handle the Rest</div>
+        <div class="step-desc">Updates, backups, monitoring. Everything runs silently in the background. You focus on your guests.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="tech">
+  <div class="section-inner">
+    <div class="section-label reveal">Stack</div>
+    <div class="section-title reveal">Built to last.</div>
+    <div class="tech-grid reveal">
+      <div class="tech-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        FastAPI Backend
+      </div>
+      <div class="tech-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        PostgreSQL 15
+      </div>
+      <div class="tech-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/></svg>
+        Minio S3 Storage
+      </div>
+      <div class="tech-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Docker Compose
+      </div>
+      <div class="tech-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Traefik Reverse Proxy
+      </div>
+      <div class="tech-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Grafana + Loki
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-label reveal">Pricing</div>
+    <div class="section-title reveal">Simple. Honest. No surprises.</div>
+    <div class="pricing-grid reveal">
+
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter</div>
+        <div class="price"><sup>€</sup>70</div>
+        <div class="price-sub">/ month · up to 20 rooms</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-desc">For small independent hotels just getting started with digital handovers.</div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="check">✓</span> Shift handover notes</li>
+          <li class="pricing-feature"><span class="check">✓</span> Staff scheduling (A/M/B/C)</li>
+          <li class="pricing-feature"><span class="check">✓</span> File attachments</li>
+          <li class="pricing-feature"><span class="check">✓</span> Up to 10 staff accounts</li>
+          <li class="pricing-feature"><span class="check">✓</span> We handle deployment & updates</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width:100%; text-align:center;">Get Started</a>
+      </div>
+
+      <div class="pricing-card highlighted">
+        <span class="best-tag">Most Popular</span>
+        <div class="pricing-tier">Standard</div>
+        <div class="price"><sup>€</sup>150</div>
+        <div class="price-sub">/ month · up to 60 rooms</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-desc">For mid-size properties that need reliability and full operational coverage.</div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="check">✓</span> Everything in Starter</li>
+          <li class="pricing-feature"><span class="check">✓</span> Unlimited staff accounts</li>
+          <li class="pricing-feature"><span class="check">✓</span> Priority support</li>
+          <li class="pricing-feature"><span class="check">✓</span> Grafana monitoring access</li>
+          <li class="pricing-feature"><span class="check">✓</span> Daily automated backups</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width:100%; text-align:center; background: var(--bg-primary); color: var(--text-primary); border-color: var(--bg-primary);">Get Started</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-tier">Pro</div>
+        <div class="price"><sup>€</sup>280</div>
+        <div class="price-sub">/ month · 60+ rooms</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-desc">For larger properties or groups that need dedicated infrastructure and support.</div>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="check">✓</span> Everything in Standard</li>
+          <li class="pricing-feature"><span class="check">✓</span> Dedicated server</li>
+          <li class="pricing-feature"><span class="check">✓</span> Custom onboarding session</li>
+          <li class="pricing-feature"><span class="check">✓</span> SLA agreement</li>
+          <li class="pricing-feature"><span class="check">✓</span> Multi-property discount</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width:100%; text-align:center;">Get Started</a>
+      </div>
+
+    </div>
+    <p style="text-align:center; font-size:11px; color: var(--text-tertiary); margin-top:20px;">// All plans include a 30-day free trial. We set everything up. No contracts.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact" style="background: var(--bg-secondary);">
+  <div class="section-label" style="justify-content:center;">Ready to start?</div>
+  <h2>Let's get your hotel<br>on Letsee.</h2>
+  <p>Send us a message and we'll have your team up and running within 24 hours. No technical knowledge required on your side.</p>
+  <div class="cta-actions">
+    <a href="mailto:sargsyan.avet27@gmail.com" class="btn-cta" style="font-size:14px; padding:12px 28px; display:inline-flex; align-items:center; gap:8px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Send An Mail</a>
+    <a href="https://github.com/avet-sa/letsee" target="_blank" class="btn-primary" style="font-size:14px; padding:12px 28px; display:inline-flex; align-items:center; gap:10px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      GitHub
+    </a>
+  </div>
+</section>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">LETSEE</a>
+  <span>// Digital Handover System</span>
+  <span>MIT License</span>
+</footer>
+
+<script>
+// Theme toggle
+const toggle = document.getElementById('themeToggle');
+const html = document.documentElement;
+
+toggle.addEventListener('click', () => {
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+
+    if (href === '#') return;
+
+    const target = document.querySelector(href);
+
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
